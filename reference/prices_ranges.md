@@ -5,13 +5,13 @@ primero corresponde a la primera cantidad de sesiones y el segundo a la
 última. Sirve para ofrecer planes en que cada sesión sale más barata
 mientras más sesiones se toman.
 
-## Usage
+## Uso
 
 ``` r
 prices_ranges(valor_hora, sesiones = c(4, 8, 12, 24, 36), k = deprecated())
 ```
 
-## Arguments
+## Argumentos
 
 - valor_hora:
 
@@ -31,23 +31,23 @@ prices_ranges(valor_hora, sesiones = c(4, 8, 12, 24, 36), k = deprecated())
   [`format()`](https://rdrr.io/r/base/format.html) para escribir los
   precios.
 
-## Value
+## Valor
 
 Un `data.frame` con una fila por plan y tres columnas numéricas:
 `sesiones`, `valor_hora` (valor de cada sesión) y `valor_plan` (valor
 total del plan).
 
-## Details
+## Detalles
 
 El valor por sesión baja en pasos iguales de un plan al siguiente, sin
 importar cuántas sesiones los separan. Los valores no se redondean.
 
-## See also
+## Ver también
 
 [`prices_matrix()`](https://matcasti.github.io/prices/reference/prices_matrix.md)
 cuando el valor por sesión no cambia con la cantidad.
 
-## Examples
+## Ejemplos
 
 ``` r
 # De 20.000 por sesión en el plan de 4 a 15.000 en el de 36

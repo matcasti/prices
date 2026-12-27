@@ -4,13 +4,13 @@ Ordena un registro de ingresos y gastos por fecha y calcula cuánto
 dinero queda después de cada movimiento, para saber si alcanza y, si no,
 desde cuándo.
 
-## Usage
+## Uso
 
 ``` r
 prices_balance(data, fecha, valor, balance_inicial = 0, alcanza = TRUE)
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -36,7 +36,7 @@ prices_balance(data, fecha, valor, balance_inicial = 0, alcanza = TRUE)
   `TRUE` para agregar una columna que indica si el balance se mantiene
   en cero o más.
 
-## Value
+## Valor
 
 Un `data.table` nuevo (`data` no se modifica), ordenado por `fecha`, con
 estas columnas agregadas:
@@ -50,7 +50,7 @@ estas columnas agregadas:
 
 Si `data` ya tiene columnas con esos nombres, se reemplazan.
 
-## Details
+## Detalles
 
 `fecha` y `valor` se escriben con o sin comillas, y también pueden ser
 una variable que guarda el nombre de la columna.
@@ -63,16 +63,16 @@ Si falta el monto de un movimiento, el balance es desconocido (`NA`)
 desde ahí en adelante. Los movimientos sin fecha quedan al final. En
 ambos casos hay una advertencia que dice cuántas filas revisar.
 
-## See also
+## Ver también
 
 [finanzas](https://matcasti.github.io/prices/reference/finanzas.md), el
 registro de los ejemplos.
 
-## Examples
+## Ejemplos
 
 ``` r
 prices_balance(finanzas, fecha_pago, valor)
-#> Key: <fecha_pago>
+#> Clave <fecha_pago>
 #>     fecha_pago       concepto valor balance alcanza   mes
 #>         <IDat>         <char> <int>   <num>  <lgcl> <int>
 #>  1: 2022-07-01    Venta stock  1000    1000    TRUE     7
@@ -95,7 +95,7 @@ prices_balance(finanzas, fecha_pago, valor)
 # Empezando con 1.000 en la cuenta
 balance <- prices_balance(finanzas, fecha_pago, valor, balance_inicial = 1000)
 balance
-#> Key: <fecha_pago>
+#> Clave <fecha_pago>
 #>     fecha_pago       concepto valor balance alcanza   mes
 #>         <IDat>         <char> <int>   <num>  <lgcl> <int>
 #>  1: 2022-07-01    Venta stock  1000    2000    TRUE     7
@@ -118,7 +118,7 @@ balance
 # Primer movimiento en que el dinero no alcanza
 sin_ahorros <- prices_balance(finanzas, fecha_pago, valor)
 head(subset(sin_ahorros, !alcanza), 1)
-#> Key: <fecha_pago>
+#> Clave <fecha_pago>
 #>    fecha_pago concepto valor balance alcanza   mes
 #>        <IDat>   <char> <int>   <num>  <lgcl> <int>
 #> 1: 2022-08-03 Arriendo  -500     -90   FALSE     8

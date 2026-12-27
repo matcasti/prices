@@ -1,6 +1,6 @@
-# Articles
+# Artículos
 
-### All vignettes
+### Todos los artículos
 
 - [Guía de
   estilo](https://matcasti.github.io/prices/articles/guia-estilo.md):

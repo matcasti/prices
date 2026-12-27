@@ -4,7 +4,7 @@ pkgdown_sha: ~
 articles:
   articles/guia-estilo: guia-estilo.html
   articles/prices: prices.html
-last_built: 2026-12-27T03:18Z
+last_built: 2026-12-27T03:23Z
 urls:
   reference: https://matcasti.github.io/prices/reference
   article: https://matcasti.github.io/prices/articles

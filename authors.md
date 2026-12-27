@@ -1,13 +1,13 @@
-# Authors and Citation
+# Autores y Citas
 
-## Authors
+## Autores
 
-- **Matías Castillo-Aguilar**. Author, maintainer, copyright holder.
-  [](https://orcid.org/0000-0001-7291-247X)
+- **Matías Castillo-Aguilar**. Autor-a, mantenedor-a, titular de los
+  derechos de autor. [](https://orcid.org/0000-0001-7291-247X)
 
-## Citation
+## Cita
 
-Source:
+Código:
 [`DESCRIPTION`](https://github.com/matcasti/prices/blob/master/DESCRIPTION)
 
 Castillo-Aguilar M (2026). *prices: Precios por Hora o Sesión y Balance

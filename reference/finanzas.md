@@ -3,13 +3,13 @@
 Dos meses de movimientos de un negocio pequeño, para probar
 [`prices_balance()`](https://matcasti.github.io/prices/reference/prices_balance.md).
 
-## Usage
+## Uso
 
 ``` r
 finanzas
 ```
 
-## Format
+## Formato
 
 Un `data.table` con 16 filas y 3 columnas:
 
@@ -19,15 +19,15 @@ Un `data.table` con 16 filas y 3 columnas:
 
 - `valor`: monto, positivo si es un ingreso y negativo si es un gasto.
 
-## See also
+## Ver también
 
 [`prices_balance()`](https://matcasti.github.io/prices/reference/prices_balance.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 finanzas
-#> Key: <fecha_pago>
+#> Clave <fecha_pago>
 #>     fecha_pago       concepto valor
 #>         <IDat>         <char> <int>
 #>  1: 2022-07-01    Venta stock  1000

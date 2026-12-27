@@ -48,7 +48,7 @@ prices_matrix(
 #> domicilio   28000  112000     336000
 ```
 
-# Package index
+# Índice del paquete
 
 ## Fijar precios
 
@@ -70,9 +70,9 @@ prices_matrix(
   [`prices-package`](https://matcasti.github.io/prices/reference/prices-package.md)
   : prices: Precios por Hora o Sesión y Balance de Ingresos y Gastos
 
-# Articles
+# Artículos
 
-### All vignettes
+### Todos los artículos
 
 - [Guía de
   estilo](https://matcasti.github.io/prices/articles/guia-estilo.md):

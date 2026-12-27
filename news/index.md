@@ -1,4 +1,4 @@
-# Changelog
+# Registro de cambios
 
 ## prices 0.1.0
 

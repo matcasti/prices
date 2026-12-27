@@ -25,7 +25,7 @@ record of income and expenses. The documentation is in Spanish.)
 Si nunca has usado R, empieza por el artículo [Primeros
 pasos](https://matcasti.github.io/prices/articles/prices.html).
 
-## See also
+## Ver también
 
 Useful links:
 
@@ -35,7 +35,7 @@ Useful links:
 
 - Report bugs at <https://github.com/matcasti/prices/issues>
 
-## Author
+## Autor-a
 
 **Maintainer**: Matías Castillo-Aguilar <m99castillo@gmail.com>
 ([ORCID](https://orcid.org/0000-0001-7291-247X)) \[copyright holder\]
