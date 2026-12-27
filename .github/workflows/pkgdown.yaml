@@ -20,6 +20,8 @@ jobs:
       group: pkgdown-${{ github.event_name != 'pull_request' || github.run_id }}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      # Without a language in the locale the site is not translated
+      LC_ALL: en_US.UTF-8
     permissions:
       contents: write
     steps:
