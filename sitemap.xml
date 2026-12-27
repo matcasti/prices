@@ -1,36 +1,20 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://matcasti.github.io/prices/404.html</loc>
-  </url>
-  <url>
-    <loc>https://matcasti.github.io/prices/LICENSE-text.html</loc>
-  </url>
-  <url>
-    <loc>https://matcasti.github.io/prices/LICENSE.html</loc>
-  </url>
-  <url>
-    <loc>https://matcasti.github.io/prices/authors.html</loc>
-  </url>
-  <url>
-    <loc>https://matcasti.github.io/prices/index.html</loc>
-  </url>
-  <url>
-    <loc>https://matcasti.github.io/prices/reference/finanzas.html</loc>
-  </url>
-  <url>
-    <loc>https://matcasti.github.io/prices/reference/index.html</loc>
-  </url>
-  <url>
-    <loc>https://matcasti.github.io/prices/reference/prices-package.html</loc>
-  </url>
-  <url>
-    <loc>https://matcasti.github.io/prices/reference/prices_balance.html</loc>
-  </url>
-  <url>
-    <loc>https://matcasti.github.io/prices/reference/prices_matrix.html</loc>
-  </url>
-  <url>
-    <loc>https://matcasti.github.io/prices/reference/prices_ranges.html</loc>
-  </url>
+<urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
+<url><loc>https://matcasti.github.io/prices/404.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/CODE_OF_CONDUCT.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/CONTRIBUTING.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/LICENSE-text.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/LICENSE.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/articles/guia-estilo.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/articles/index.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/articles/prices.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/authors.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/index.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/news/index.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/reference/finanzas.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/reference/index.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/reference/prices-package.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/reference/prices_balance.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/reference/prices_matrix.html</loc></url>
+<url><loc>https://matcasti.github.io/prices/reference/prices_ranges.html</loc></url>
 </urlset>
+

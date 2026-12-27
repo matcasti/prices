@@ -1,9 +1,10 @@
-pandoc: 2.7.3
-pkgdown: 2.0.5
+pandoc: 3.8.3
+pkgdown: 2.2.1
 pkgdown_sha: ~
-articles: {}
-last_built: 2022-07-03T00:42Z
+articles:
+  articles/guia-estilo: guia-estilo.html
+  articles/prices: prices.html
+last_built: 2026-12-27T03:18Z
 urls:
   reference: https://matcasti.github.io/prices/reference
   article: https://matcasti.github.io/prices/articles
-
