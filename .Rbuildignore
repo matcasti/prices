@@ -1,8 +1,16 @@
 ^prices\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
+^README\.Rmd$
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
 ^\.github$
+^codecov\.yml$
 ^data-raw$
+^vignettes/articles$
+^cran-comments\.md$
+^CRAN-SUBMISSION$
+^revdep$
+^README\.html$
+^README\.html$

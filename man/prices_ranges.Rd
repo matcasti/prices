@@ -2,35 +2,60 @@
 % Please edit documentation in R/prices_ranges.R
 \name{prices_ranges}
 \alias{prices_ranges}
-\title{Generador de rangos de precios}
+\title{Planes con un valor por sesión que cambia con la cantidad}
 \usage{
-prices_ranges(valor_hora, sesiones = c(4, 8, 12, 24, 36), k = 3)
+prices_ranges(valor_hora, sesiones = c(4, 8, 12, 24, 36), k = deprecated())
 }
 \arguments{
-\item{valor_hora}{Númerico de largo 2. Vector con los valores a interpolar.}
+\item{valor_hora}{Vector numérico con dos valores: el valor por sesión del
+primer plan y el del último.}
 
-\item{sesiones}{Numérico. Vector con número de sesiones.}
+\item{sesiones}{Vector numérico con la cantidad de sesiones de cada plan.}
 
-\item{k}{Numérico. Número de valores decimales (por defecto 3).}
+\item{k}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Número de decimales. Antes las
+columnas \code{valor_hora} y \code{valor_plan} eran texto con \code{k} decimales; ahora
+son números. Si se indica \code{k}, el resultado es el texto de antes. Usa
+\code{\link[=round]{round()}} para redondear o \code{\link[=format]{format()}} para escribir los precios.}
 }
 \value{
-data.frame con tres columnas: \code{sesiones}, indicando el número
-de sesiones, \code{valor_hora}, indicando el valor de la sesión y \code{valor_plan},
-indicando el valor final del plan.
+Un \code{data.frame} con una fila por plan y tres columnas numéricas:
+\code{sesiones}, \code{valor_hora} (valor de cada sesión) y \code{valor_plan} (valor
+total del plan).
 }
 \description{
-Dado un precio mínimo y máximo (en un vector de longitud 2), genera
-un rango de precios tomando los intervalos regulares desde el
-mínimo hasta el máximo dividido en el número total de sesiones dadas.
+Reparte el valor por sesión de forma pareja entre dos precios: el primero
+corresponde a la primera cantidad de sesiones y el segundo a la última.
+Sirve para ofrecer planes en que cada sesión sale más barata mientras más
+sesiones se toman.
+}
+\details{
+El valor por sesión baja en pasos iguales de un plan al
+siguiente, sin importar cuántas sesiones los separan. Los valores no se
+redondean.
 }
 \examples{
+# De 20.000 por sesión en el plan de 4 a 15.000 en el de 36
+planes <- prices_ranges(valor_hora = c(20000, 15000))
+planes
 
+# Redondeado a miles y escrito con separador de miles
+planes$valor_hora <- round(planes$valor_hora, -3)
+planes$valor_plan <- planes$sesiones * planes$valor_hora
+format(planes, big.mark = ".", decimal.mark = ",")
+
+# Varios servicios a la vez
+lapply(
   list(
-    online_individual     = prices_ranges(valor_hora = c(15, 10)),
-    presencial_individual = prices_ranges(valor_hora = c(20, 15)),
-    presencial_duo        = prices_ranges(valor_hora = c(30, 20)),
-    presencial_trio       = prices_ranges(valor_hora = c(40, 30)),
-    presencial_domicilio  = prices_ranges(valor_hora = c(25, 17.5))
-  )
+    online     = c(15000, 10000),
+    presencial = c(20000, 15000),
+    domicilio  = c(28000, 23000)
+  ),
+  prices_ranges,
+  sesiones = c(4, 8, 12)
+)
 
+}
+\seealso{
+\code{\link[=prices_matrix]{prices_matrix()}} cuando el valor por sesión no cambia con la
+cantidad.
 }

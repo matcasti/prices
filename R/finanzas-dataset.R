@@ -1,14 +1,19 @@
-#' @title Registro de egresos/ingresos
+#' Registro de ingresos y gastos de ejemplo
 #'
-#' @description
+#' Dos meses de movimientos de un negocio pequeño, para probar
+#' [prices_balance()].
 #'
-#'   Registro de egresos e ingresos con sus respectivas fechas asociadas.
+#' @format Un `data.table` con 16 filas y 3 columnas:
 #'
-#' @format Un data.frame con 3 variables y observaciones variables
+#' * `fecha_pago`: fecha del movimiento.
+#' * `concepto`: descripción del movimiento.
+#' * `valor`: monto, positivo si es un ingreso y negativo si es un gasto.
 #'
-#' \itemize{
-#'   \item{\code{fecha_pago}: Fecha en que el concepto se hace efectivo.}
-#'   \item{\code{concepto}: Descriptor del concepto}
-#'   \item{\code{valor}: Monto del concepto}
-#' }
+#' @seealso [prices_balance()]
+#'
+#' @examples
+#' finanzas
+#'
+#' # Total por concepto
+#' aggregate(valor ~ concepto, data = finanzas, FUN = sum)
 "finanzas"

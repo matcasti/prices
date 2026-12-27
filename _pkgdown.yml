@@ -1,5 +1,64 @@
 url: https://matcasti.github.io/prices/
+lang: es
+
+navbar:
+  structure:
+    left:  [intro, reference, estilo]
+    right: [search, news, github, lightswitch]
+  components:
+    intro:
+      icon: fa fa-fw fa-book
+      text: Primeros pasos
+      href: articles/prices.html
+    reference:
+      icon: fab fa-r-project
+      text: Funciones
+      href: reference/index.html
+    estilo:
+      icon: fas fa-code
+      text: Contribuir
+      href: articles/guia-estilo.html
+    news:
+      icon: fas fa-history
+      href: news/index.html
+
+footer:
+  structure:
+    left: developed_by
+    right: package
+
 template:
   bootstrap: 5
+  bslib:
+    primary: "#2E5C85"
+    secondary: "#5E7183"
+    success: "#2F7D5B"
+    info: "#3D7BB0"
+    warning: "#B7791F"
+    danger: "#B0413E"
+    body-color: "#1E2A36"
+    link-color: "#2E5C85"
+    navbar-bg: "#1B3247"
+    code-color: "#24496B"
+    border-radius: "0.5rem"
+    headings-font-weight: 650
+  light-switch: true
+  opengraph:
+    image:
+      src: man/figures/logo.png
+    twitter:
+      creator: "@matias_science"
+      card: summary_large_image
 
-lang: es
+reference:
+  - title: "Fijar precios"
+    contents:
+      - prices_matrix
+      - prices_ranges
+  - title: "Seguir el dinero"
+    contents:
+      - prices_balance
+      - finanzas
+  - title: "Sobre el paquete"
+    contents:
+      - prices-package

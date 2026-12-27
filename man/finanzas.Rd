@@ -3,20 +3,29 @@
 \docType{data}
 \name{finanzas}
 \alias{finanzas}
-\title{Registro de egresos/ingresos}
+\title{Registro de ingresos y gastos de ejemplo}
 \format{
-Un data.frame con 3 variables y observaciones variables
-
+Un \code{data.table} con 16 filas y 3 columnas:
 \itemize{
-\item{\code{fecha_pago}: Fecha en que el concepto se hace efectivo.}
-\item{\code{concepto}: Descriptor del concepto}
-\item{\code{valor}: Monto del concepto}
+\item \code{fecha_pago}: fecha del movimiento.
+\item \code{concepto}: descripción del movimiento.
+\item \code{valor}: monto, positivo si es un ingreso y negativo si es un gasto.
 }
 }
 \usage{
 finanzas
 }
 \description{
-Registro de egresos e ingresos con sus respectivas fechas asociadas.
+Dos meses de movimientos de un negocio pequeño, para probar
+\code{\link[=prices_balance]{prices_balance()}}.
+}
+\examples{
+finanzas
+
+# Total por concepto
+aggregate(valor ~ concepto, data = finanzas, FUN = sum)
+}
+\seealso{
+\code{\link[=prices_balance]{prices_balance()}}
 }
 \keyword{datasets}

@@ -4,21 +4,38 @@
 \name{prices-package}
 \alias{prices}
 \alias{prices-package}
-\title{prices: Calcula Precios para trabajo Tiempo-Dependiente}
+\title{prices: Precios por Hora o Sesión y Balance de Ingresos y Gastos}
 \description{
-Calcule los precios de los trabajos en función del tiempo para independientes o cualquier otra forma de trabajo que requiera cobrar por hora/sesión.
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+
+Ayuda a trabajadores independientes a fijar sus precios y a seguir su dinero. Calcula tablas de precios para combinaciones de valor por hora y cantidad de sesiones, planes cuyo valor por sesión baja a medida que aumentan las sesiones, y el balance acumulado de un registro de ingresos y gastos ordenado por fecha, indicando en qué momento el dinero deja de alcanzar. (Prices for freelance work charged by the hour or session, session plans with volume discounts, and the running balance of a dated record of income and expenses. The documentation is in Spanish.)
 }
+\section{Funciones}{
+
+\itemize{
+\item \code{\link[=prices_matrix]{prices_matrix()}}: tabla de precios para varios valores por hora y
+varias cantidades de sesiones.
+\item \code{\link[=prices_ranges]{prices_ranges()}}: planes de sesiones con un valor por sesión que
+baja (o sube) de forma pareja entre dos precios.
+\item \code{\link[=prices_balance]{prices_balance()}}: balance acumulado de ingresos y gastos, ordenado
+por fecha.
+}
+
+Si nunca has usado R, empieza por el artículo
+\href{https://matcasti.github.io/prices/articles/prices.html}{Primeros pasos}.
+}
+
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/matcasti/prices}
   \item \url{https://matcasti.github.io/prices/}
+  \item \url{https://github.com/matcasti/prices}
   \item Report bugs at \url{https://github.com/matcasti/prices/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: Matías Castillo Aguilar \email{matcasti@umag.cl}
+\strong{Maintainer}: Matías Castillo-Aguilar \email{m99castillo@gmail.com} (\href{https://orcid.org/0000-0001-7291-247X}{ORCID}) [copyright holder]
 
 }
 \keyword{internal}

@@ -1,60 +1,55 @@
-#' @title Generador de matrices de precios
-#' @name prices_matrix
+#' Tabla de precios por hora y cantidad de sesiones
 #'
-#' @description
+#' Multiplica cada valor por hora por cada cantidad de sesiones, para ver de
+#' una vez cuánto cuesta cada combinación.
 #'
-#'   Genera una matriz de valores para una combinación de precios por hora
-#'   y una cantidad de sesiones en formato vectores, pudiendo ser (idealmente),
-#'   de longitud > 1 (devolviendo así una matriz).
+#' @param valor_hora Vector numérico con uno o más valores por hora (o por
+#'   sesión).
+#' @param sesiones Vector numérico con una o más cantidades de sesiones (u
+#'   horas).
 #'
-#' @param valor_hora Numérico. Vector con los valores por hora.
-#' @param sesiones Numérico. Vector con número de sesiones.
+#' @details Las filas y columnas llevan los nombres de cada vector; donde no
+#'   hay nombre se usa el valor.
 #'
+#' @returns Una matriz con una fila por valor de `valor_hora` y una columna
+#'   por valor de `sesiones`. Si ambos tienen un solo valor, el producto como
+#'   un número.
 #'
-#' @return Matriz si alguno de los vectores es de longitud > 1, de lo contrario
-#' devuelve un vector de longitud 1 equivalente a el producto de `valor_hora` y `sesiones`
+#' @seealso [prices_ranges()] cuando el valor por sesión cambia con la
+#'   cantidad de sesiones.
 #'
 #' @examples
+#' prices_matrix(valor_hora = c(12000, 15000), sesiones = c(4, 8, 12))
 #'
-#'   prices_matrix(
-#'     valor_hora = 10:15,
-#'     sesiones = c(8, 12, 24, 36, 48, 60)
-#'    )
+#' # Con nombres
+#' prices_matrix(
+#'   valor_hora = c(online = 15000, presencial = 20000, domicilio = 28000),
+#'   sesiones = c(suelta = 1, mensual = 4, trimestral = 12)
+#' )
 #'
 #' @export
-
 prices_matrix <- function(valor_hora, sesiones) {
-  stopifnot(
-    "valor_hora must be numeric" = is.numeric(valor_hora),
-    "sesiones must be numeric" = is.numeric(sesiones)
-  )
+  exigir_numerico(valor_hora, "valor_hora")
+  exigir_numerico(sesiones, "sesiones")
 
-  check_name <- function(value) {
-    if (is.null(names(value))) {
-      names(value) <- value
-    }
-    return(value)
-  }
+  valor_hora <- completar_nombres(valor_hora)
+  sesiones <- completar_nombres(sesiones)
 
-  valor_hora <- check_name(valor_hora)
-  sesiones   <- check_name(sesiones)
+  if (length(valor_hora) == 1 && length(sesiones) == 1)
+    return(valor_hora * sesiones)
 
-  check_length <- function(value) {
-    if (length(value) > 1) {
-      value <- as.matrix(value)
-    }
-    return(value)
-  }
-
-  valor_hora <- check_length(valor_hora)
-  sesiones   <- check_length(sesiones)
-
-  if ((length(valor_hora) + length(sesiones)) > 2) {
-    out <- valor_hora %*% t(sesiones)
-  } else {
-    out <- valor_hora * sesiones
-  }
-
-  return(out)
+  outer(valor_hora, sesiones)
 }
 
+completar_nombres <- function(x) {
+  nombres <- names(x)
+  if (is.null(nombres)) nombres <- character(length(x))
+
+  vacios <- is.na(nombres) | nombres == ""
+  nombres[vacios] <- format(
+    x[vacios], scientific = FALSE, trim = TRUE, digits = 15, drop0trailing = TRUE
+  )
+
+  # as.vector(): una columna de una matriz tambien sirve como vector
+  stats::setNames(as.vector(x), nombres)
+}

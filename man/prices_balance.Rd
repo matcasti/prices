@@ -2,29 +2,70 @@
 % Please edit documentation in R/prices_balance.R
 \name{prices_balance}
 \alias{prices_balance}
-\title{Calcula balances financieros ordenados por fecha}
+\title{Balance acumulado de ingresos y gastos}
 \usage{
 prices_balance(data, fecha, valor, balance_inicial = 0, alcanza = TRUE)
 }
 \arguments{
-\item{data}{Datos. Deben contener como mínimo la fecha (en el cual se asigna el concepto) o número
-(que sirva para ordenar la secuencia del balance), así como el valor o monto asociado al egreso/ingreso.
-Adicionalmente puede tener una columna con los conceptos (un descriptor), el cual no se verá modificado.}
+\item{data}{\code{data.frame} (o \code{data.table}, \code{tibble}) con una fila por
+movimiento. Puede tener otras columnas, como un concepto, que se
+conservan.}
 
-\item{fecha}{Nombre de la columna con las fechas o número que sirva para ordenar los valores/montos.}
+\item{fecha}{Columna con la fecha de cada movimiento, o con un número que
+sirva para ordenarlos.}
 
-\item{valor}{Nombre de la columna con los valores. Los valores/montos deben ser mayor a cero (> 0)
-si son ingresos, y menores a cero (< 0) si son egresos/gastos.}
+\item{valor}{Columna con el monto de cada movimiento: positivo si es un
+ingreso y negativo si es un gasto.}
 
-\item{balance_inicial}{Número indicando el balance inicial al cual se le aplican los conceptos.}
+\item{balance_inicial}{Dinero disponible antes del primer movimiento.}
 
-\item{alcanza}{Lógico indicando si el se desea una columna indicando si el balance se mantiene positivo.}
+\item{alcanza}{\code{TRUE} para agregar una columna que indica si el balance se
+mantiene en cero o más.}
+}
+\value{
+Un \code{data.table} nuevo (\code{data} no se modifica), ordenado por
+\code{fecha}, con estas columnas agregadas:
+\itemize{
+\item \code{balance}: dinero que queda después del movimiento.
+\item \code{alcanza}: \code{TRUE} si \code{balance} es cero o más. Solo con
+\code{alcanza = TRUE}.
+\item \code{mes}: número del mes, de 1 a 12. Solo si \code{fecha} es una fecha.
+}
+
+Si \code{data} ya tiene columnas con esos nombres, se reemplazan.
 }
 \description{
-Calcula el balance secuencial ordenado por fecha. Ideal para estimar el balance de un conjunto
-de egresos/ingresos.
+Ordena un registro de ingresos y gastos por fecha y calcula cuánto dinero
+queda después de cada movimiento, para saber si alcanza y, si no, desde
+cuándo.
+}
+\details{
+\code{fecha} y \code{valor} se escriben con o sin comillas, y también pueden ser
+una variable que guarda el nombre de la columna.
+
+Los movimientos con la misma fecha conservan el orden en que venían. Las
+fechas escritas como texto se aceptan solo como año-mes-día
+(\code{"2026-03-31"}).
+
+Si falta el monto de un movimiento, el balance es desconocido (\code{NA}) desde
+ahí en adelante. Los movimientos sin fecha quedan al final. En ambos casos
+hay una advertencia que dice cuántas filas revisar.
 }
 \examples{
 prices_balance(finanzas, fecha_pago, valor)
 
+# Empezando con 1.000 en la cuenta
+balance <- prices_balance(finanzas, fecha_pago, valor, balance_inicial = 1000)
+balance
+
+# Primer movimiento en que el dinero no alcanza
+sin_ahorros <- prices_balance(finanzas, fecha_pago, valor)
+head(subset(sin_ahorros, !alcanza), 1)
+
+# Ingresos y gastos de cada mes
+aggregate(valor ~ mes + (valor > 0), data = balance, FUN = sum)
+
+}
+\seealso{
+\link{finanzas}, el registro de los ejemplos.
 }

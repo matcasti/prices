@@ -1,21 +1,34 @@
 Package: prices
-Title: Calcula Precios para trabajo Tiempo-Dependiente
-Date: 2022-04-17
-Version: 0.0.1
+Title: Precios por Hora o Sesión y Balance de Ingresos y Gastos
+Version: 0.1.0
 Authors@R: 
-    person("Matías", "Castillo Aguilar", , "matcasti@umag.cl", role = c("aut", "cre"))
-Description: 
-    Calcule los precios de los trabajos en función del tiempo para independientes
-    o cualquier otra forma de trabajo que requiera cobrar por hora/sesión.
+    person("Matías", "Castillo-Aguilar", , "m99castillo@gmail.com", role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0001-7291-247X"))
+Description: Ayuda a trabajadores independientes a fijar sus precios y a
+    seguir su dinero. Calcula tablas de precios para combinaciones de valor
+    por hora y cantidad de sesiones, planes cuyo valor por sesión baja a
+    medida que aumentan las sesiones, y el balance acumulado de un registro
+    de ingresos y gastos ordenado por fecha, indicando en qué momento el
+    dinero deja de alcanzar. (Prices for freelance work charged by the hour
+    or session, session plans with volume discounts, and the running balance
+    of a dated record of income and expenses. The documentation is in
+    Spanish.)
 License: MIT + file LICENSE
-Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.2.0
-URL: https://github.com/matcasti/prices,
-    https://matcasti.github.io/prices/
+URL: https://matcasti.github.io/prices/, https://github.com/matcasti/prices
 BugReports: https://github.com/matcasti/prices/issues
 Depends: 
-    R (>= 2.10)
-LazyData: true
+    R (>= 4.0.0)
 Imports: 
-    data.table
+    data.table (>= 1.14.0),
+    lifecycle
+Suggests: 
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/Needs/website: pkgdown
+Config/testthat/edition: 3
+Encoding: UTF-8
+Language: es
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1

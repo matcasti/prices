@@ -2,29 +2,41 @@
 % Please edit documentation in R/prices_matrix.R
 \name{prices_matrix}
 \alias{prices_matrix}
-\title{Generador de matrices de precios}
+\title{Tabla de precios por hora y cantidad de sesiones}
 \usage{
 prices_matrix(valor_hora, sesiones)
 }
 \arguments{
-\item{valor_hora}{Numérico. Vector con los valores por hora.}
+\item{valor_hora}{Vector numérico con uno o más valores por hora (o por
+sesión).}
 
-\item{sesiones}{Numérico. Vector con número de sesiones.}
+\item{sesiones}{Vector numérico con una o más cantidades de sesiones (u
+horas).}
 }
 \value{
-Matriz si alguno de los vectores es de longitud > 1, de lo contrario
-devuelve un vector de longitud 1 equivalente a el producto de \code{valor_hora} y \code{sesiones}
+Una matriz con una fila por valor de \code{valor_hora} y una columna
+por valor de \code{sesiones}. Si ambos tienen un solo valor, el producto como
+un número.
 }
 \description{
-Genera una matriz de valores para una combinación de precios por hora
-y una cantidad de sesiones en formato vectores, pudiendo ser (idealmente),
-de longitud > 1 (devolviendo así una matriz).
+Multiplica cada valor por hora por cada cantidad de sesiones, para ver de
+una vez cuánto cuesta cada combinación.
+}
+\details{
+Las filas y columnas llevan los nombres de cada vector; donde no
+hay nombre se usa el valor.
 }
 \examples{
+prices_matrix(valor_hora = c(12000, 15000), sesiones = c(4, 8, 12))
 
-  prices_matrix(
-    valor_hora = 10:15,
-    sesiones = c(8, 12, 24, 36, 48, 60)
-   )
+# Con nombres
+prices_matrix(
+  valor_hora = c(online = 15000, presencial = 20000, domicilio = 28000),
+  sesiones = c(suelta = 1, mensual = 4, trimestral = 12)
+)
 
+}
+\seealso{
+\code{\link[=prices_ranges]{prices_ranges()}} cuando el valor por sesión cambia con la
+cantidad de sesiones.
 }
